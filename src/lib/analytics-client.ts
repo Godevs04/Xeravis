@@ -65,7 +65,9 @@ export function loadPosthog(): Promise<PostHog | null> {
     .then(({ default: posthog }) => {
       posthog.init(token, {
         api_host: host,
-        capture_exceptions: true,
+        // Exception autocapture loads a CDN script; keep it off while external deps are disabled.
+        // Unhandled errors still go to Sentry via reportError / @sentry/nextjs.
+        capture_exceptions: false,
         disable_session_recording: true,
         disable_surveys: true,
         // Each of these fetches an extra script from the PostHog CDN at startup.

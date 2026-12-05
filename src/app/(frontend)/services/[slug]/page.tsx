@@ -5,7 +5,6 @@ import { CTABand } from '@/blocks/CTABand'
 import { FAQAccordion } from '@/blocks/FAQAccordion'
 import { RelatedContent } from '@/components/content/RelatedContent'
 import { JobCard } from '@/components/domain/JobCard'
-import { TechnologyCard } from '@/components/domain/TechnologyCard'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { Container } from '@/components/layout/Container'
 import { PageHero } from '@/components/layout/PageHero'
@@ -106,11 +105,6 @@ export async function generateMetadata({ params }: Props) {
   })
 }
 
-function asRelatedDocs(value: ServiceDoc['technologies']): RelatedDoc[] {
-  if (!Array.isArray(value)) return []
-  return value.filter((item): item is RelatedDoc => typeof item === 'object' && item !== null)
-}
-
 function industryLabelsFor(serviceSlug: string): string {
   const titles = new Map<string, string>(SEED_INDUSTRIES.map((i) => [i.slug, i.title]))
   const labels = (SERVICE_INDUSTRY_MAP[serviceSlug] || [])
@@ -151,7 +145,6 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   const overview = SERVICE_OVERVIEW[service.slug]
   const heroUrl = getMediaUrl(service.heroImage as Parameters<typeof getMediaUrl>[0])
-  const technologies = asRelatedDocs(service.technologies)
   const capabilities = SERVICE_CAPABILITIES[service.slug] ?? []
   const extras = SERVICE_PAGE_EXTRAS[service.slug]
   const seedFaqs = SERVICE_FAQS[service.slug] ?? []
@@ -321,24 +314,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </Container>
-        </Section>
-      ) : null}
-
-      {technologies.length > 0 ? (
-        <Section>
-          <Container>
-            <h2 className="text-2xl font-bold">Technologies</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {technologies.map((tech) => (
-                <TechnologyCard
-                  key={tech.id}
-                  name={tech.title || tech.name || 'Technology'}
-                  category={tech.category}
-                  description={tech.description}
-                />
-              ))}
-            </div>
           </Container>
         </Section>
       ) : null}

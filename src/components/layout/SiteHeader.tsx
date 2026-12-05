@@ -74,11 +74,16 @@ function isMainplanAlignedNav(
 }
 
 export async function SiteHeader() {
+  // depth: 0 keeps mega-menu payloads small — labels/slugs/summaries live on the docs themselves.
   const [navigation, solutions, services, industries, announcementGlobal] = await Promise.all([
     getGlobal<NavigationGlobal>('navigation'),
-    listPublished<CmsNavDoc>('solutions', { limit: 9, sort: 'order' }),
-    listPublished<CmsNavDoc>('services', { limit: 8, sort: 'order' }),
-    listPublished<CmsNavDoc & { tier?: string | null }>('industries', { limit: 12, sort: 'order' }),
+    listPublished<CmsNavDoc>('solutions', { limit: 9, sort: 'order', depth: 0 }),
+    listPublished<CmsNavDoc>('services', { limit: 8, sort: 'order', depth: 0 }),
+    listPublished<CmsNavDoc & { tier?: string | null }>('industries', {
+      limit: 12,
+      sort: 'order',
+      depth: 0,
+    }),
     getGlobal<AnnouncementBarGlobal>('announcement-bar'),
   ])
 

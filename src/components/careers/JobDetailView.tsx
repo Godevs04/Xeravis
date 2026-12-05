@@ -66,15 +66,20 @@ function ContentBlock({
   title,
   index,
   children,
+  className,
 }: {
   title: string
   index: number
   children: ReactNode
+  className?: string
 }) {
   const reduce = useReducedMotion()
   return (
     <motion.section
-      className="relative overflow-hidden rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 shadow-[var(--shadow-light)] backdrop-blur-xl sm:p-8"
+      className={cn(
+        'relative overflow-hidden rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 shadow-[var(--shadow-light)] backdrop-blur-xl sm:p-8',
+        className,
+      )}
       initial={reduce ? false : 'hidden'}
       data-reveal
       whileInView="show"
@@ -327,16 +332,96 @@ export function JobDetailView({
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_0%_0%,rgba(13,148,136,0.1),transparent_55%),radial-gradient(ellipse_45%_35%_at_100%_40%,rgba(6,182,212,0.08),transparent_50%)]"
         />
 
-        <Container className="relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:gap-12 xl:gap-14">
-          <div className="space-y-5 sm:space-y-6">
+        <Container className="relative z-10 space-y-10 lg:space-y-12">
+          <motion.div
+            className="relative overflow-hidden rounded-[28px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-6 shadow-[var(--shadow-floating)] backdrop-blur-2xl sm:p-7"
+            initial={reduce ? false : { opacity: 0, y: 28 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full blur-3xl"
+              style={{
+                background: 'radial-gradient(circle, rgba(13,148,136,0.28), transparent 70%)',
+              }}
+            />
+            <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] lg:items-end lg:gap-10">
+              <div>
+                <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
+                  Role summary
+                </p>
+                <h2 className="font-display mt-2 text-xl font-semibold text-[color:var(--color-primary)] sm:text-2xl">
+                  {job.title}
+                </h2>
+                {summary.length > 0 ? (
+                  <dl className="mt-5 grid gap-3 border-t border-[color:var(--glass-border)] pt-5 sm:grid-cols-2">
+                    {summary.map(({ icon: Icon, label, value }) => (
+                      <div key={label} className="flex items-center gap-3 text-sm">
+                        <Icon
+                          className="h-4 w-4 shrink-0 text-[color:var(--color-accent)]"
+                          strokeWidth={1.75}
+                          aria-hidden
+                        />
+                        <dt className="text-[color:var(--color-muted)]">{label}</dt>
+                        <dd className="ml-auto text-right font-semibold text-[color:var(--color-primary)] capitalize">
+                          {value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </div>
+              <div>
+                {applicationsOpen ? (
+                  <div className="space-y-3">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="w-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 font-semibold text-white shadow-[0_0_28px_rgba(13,148,136,0.35)] hover:from-teal-400 hover:to-cyan-400"
+                    >
+                      <Link href={applyHref}>
+                        Apply for this Position
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <p className="text-center text-xs text-[color:var(--color-muted)]">
+                      Four short steps · Resume in PDF or Word
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-4 text-sm leading-relaxed text-[color:var(--color-secondary)]">
+                    <p>
+                      {closedMessage ||
+                        'Online applications for this listing will open once the role is published in our careers system.'}{' '}
+                      You can still reach recruiting directly:
+                    </p>
+                    <Button
+                      asChild
+                      className="w-full rounded-full bg-[color:var(--color-accent)] font-semibold text-[color:var(--color-on-accent)] hover:bg-[color:var(--color-accent-hover)]"
+                    >
+                      <a href={mailtoHref}>Email hr@xelarvis.in</a>
+                    </Button>
+                    <Button asChild variant="outline" className="w-full rounded-full">
+                      <Link href="/careers#open-roles">Browse open roles</Link>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
             {(job.aboutRole || descriptionSlot) && (
-              <ContentBlock title="About the Role" index={1}>
+              <ContentBlock title="About the Role" index={1} className="lg:col-span-2">
                 {job.aboutRole ? (
                   <p className="text-base leading-relaxed text-[color:var(--color-secondary)]">
                     {job.aboutRole}
                   </p>
                 ) : (
-                  <div className="prose-measure text-[color:var(--color-secondary)] [&_p]:leading-relaxed">
+                  <div className="prose-measure max-w-none text-[color:var(--color-secondary)] [&_p]:leading-relaxed">
                     {descriptionSlot}
                   </div>
                 )}
@@ -376,93 +461,13 @@ export function JobDetailView({
             )}
 
             {!responsibilities.length && requirementsSlot ? (
-              <ContentBlock title="Requirements" index={7}>
-                <div className="prose-measure text-[color:var(--color-secondary)] [&_p]:leading-relaxed">
+              <ContentBlock title="Requirements" index={7} className="lg:col-span-2">
+                <div className="prose-measure max-w-none text-[color:var(--color-secondary)] [&_p]:leading-relaxed">
                   {requirementsSlot}
                 </div>
               </ContentBlock>
             ) : null}
           </div>
-
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <motion.div
-              className="relative overflow-hidden rounded-[28px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-6 shadow-[var(--shadow-floating)] backdrop-blur-2xl sm:p-7"
-              initial={reduce ? false : { opacity: 0, y: 28 }}
-              data-reveal
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full blur-3xl"
-                style={{
-                  background: 'radial-gradient(circle, rgba(13,148,136,0.28), transparent 70%)',
-                }}
-              />
-              <div className="relative">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
-                  Role summary
-                </p>
-                <h2 className="font-display mt-2 text-xl font-semibold text-[color:var(--color-primary)]">
-                  {job.title}
-                </h2>
-                {summary.length > 0 ? (
-                  <dl className="mt-5 space-y-3 border-t border-[color:var(--glass-border)] pt-5">
-                    {summary.map(({ icon: Icon, label, value }) => (
-                      <div key={label} className="flex items-center gap-3 text-sm">
-                        <Icon
-                          className="h-4 w-4 shrink-0 text-[color:var(--color-accent)]"
-                          strokeWidth={1.75}
-                          aria-hidden
-                        />
-                        <dt className="text-[color:var(--color-muted)]">{label}</dt>
-                        <dd className="ml-auto text-right font-semibold text-[color:var(--color-primary)] capitalize">
-                          {value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                <div className="mt-6">
-                  {applicationsOpen ? (
-                    <div className="space-y-3">
-                      <Button
-                        asChild
-                        size="lg"
-                        className="w-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 font-semibold text-white shadow-[0_0_28px_rgba(13,148,136,0.35)] hover:from-teal-400 hover:to-cyan-400"
-                      >
-                        <Link href={applyHref}>
-                          Apply for this Position
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                      <p className="text-center text-xs text-[color:var(--color-muted)]">
-                        Four short steps · Resume in PDF or Word
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="space-y-4 text-sm leading-relaxed text-[color:var(--color-secondary)]">
-                      <p>
-                        {closedMessage ||
-                          'Online applications for this listing will open once the role is published in our careers system.'}{' '}
-                        You can still reach recruiting directly:
-                      </p>
-                      <Button
-                        asChild
-                        className="w-full rounded-full bg-[color:var(--color-accent)] font-semibold text-[color:var(--color-on-accent)] hover:bg-[color:var(--color-accent-hover)]"
-                      >
-                        <a href={mailtoHref}>Email hr@xelarvis.in</a>
-                      </Button>
-                      <Button asChild variant="outline" className="w-full rounded-full">
-                        <Link href="/careers#open-roles">Browse open roles</Link>
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </aside>
         </Container>
       </section>
     </>

@@ -1,6 +1,10 @@
 type PageScroller = {
   stop: () => void
   start: () => void
+  scrollTo?: (
+    target: number | string | HTMLElement,
+    options?: { immediate?: boolean; force?: boolean },
+  ) => void
 }
 
 let scroller: PageScroller | null = null

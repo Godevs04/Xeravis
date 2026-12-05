@@ -2,7 +2,7 @@
 
 import Link from '@/components/ui/link'
 import dynamic from 'next/dynamic'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { ChevronDown, Menu } from 'lucide-react'
@@ -52,6 +52,7 @@ export function SiteHeaderClient({
 }: SiteHeaderClientProps) {
   const { solid, hidden } = useScrollHeader(48)
   const pathname = usePathname()
+  const router = useRouter()
   const [openMega, setOpenMega] = useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerMounted, setDrawerMounted] = useState(false)
@@ -82,8 +83,13 @@ export function SiteHeaderClient({
     (key: string | null) => {
       cancelMegaClose()
       setOpenMega(key)
+      // Prefetch destinations while the menu is open so clicks feel instant.
+      const items = key ? megaMenus[key] : null
+      items?.forEach((item) => {
+        if (item.href?.startsWith('/')) router.prefetch(item.href)
+      })
     },
-    [cancelMegaClose],
+    [cancelMegaClose, megaMenus, router],
   )
 
   const closeMegaMenu = useCallback(() => {
@@ -283,6 +289,7 @@ export function SiteHeaderClient({
           {openItems?.length && openMega ? (
             <div
               data-mega-scroll
+              data-lenis-prevent
               className="pointer-events-auto absolute top-full right-0 left-0 z-50 hidden max-h-[min(calc(100svh-5.5rem),44rem)] overflow-y-auto overscroll-contain pt-3 lg:block"
               onClick={(event) => {
                 if ((event.target as HTMLElement).closest('a')) closeMegaMenu()
