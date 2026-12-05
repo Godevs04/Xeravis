@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 
+import { registerPageScroller } from '@/lib/page-scroll'
+
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -15,6 +17,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     let cancelled = false
     let frame = 0
     let destroy: (() => void) | undefined
+    let unregister: (() => void) | undefined
 
     void import('lenis').then(({ default: Lenis }) => {
       if (cancelled) return
@@ -24,6 +27,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         smoothWheel: true,
         touchMultiplier: 1,
       })
+      unregister = registerPageScroller(lenis)
       const raf = (time: number) => {
         lenis.raf(time)
         frame = requestAnimationFrame(raf)
@@ -35,6 +39,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
+      unregister?.()
       destroy?.()
     }
   }, [])

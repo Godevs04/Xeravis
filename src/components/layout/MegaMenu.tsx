@@ -489,7 +489,8 @@ export function MegaMenu({ items, category, className, id }: MegaMenuProps) {
                   {meta.blurb}
                 </p>
                 <ul
-                  className="max-h-[min(52vh,22rem)] space-y-0.5 overflow-y-auto pr-1"
+                  data-mega-scroll
+                  className="max-h-[min(52vh,22rem)] space-y-0.5 overflow-y-auto overscroll-contain pr-1"
                   role="none"
                 >
                   {items.map((item, index) => {
@@ -586,7 +587,10 @@ export function MegaMenu({ items, category, className, id }: MegaMenuProps) {
                   ) : null}
                 </div>
 
-                <div className="grid max-h-[min(52vh,22rem)] gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
+                <div
+                  data-mega-scroll
+                  className="grid max-h-[min(52vh,22rem)] gap-3 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2"
+                >
                   {cards.map((item, index) => {
                     const Icon = iconForItem(item.label, item.href)
                     const selected = item.href === activeHref
