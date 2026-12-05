@@ -141,7 +141,7 @@ export function HiringProcessSection({ steps }: HiringProcessSectionProps) {
                 variant="outline"
                 className="rounded-full border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-7 font-semibold text-[color:var(--color-primary)] backdrop-blur hover:border-[color:var(--color-accent)]"
               >
-                <Link href="/contact?intent=careers">Talk to recruiting</Link>
+                <Link href="/contact?intent=career">Talk to recruiting</Link>
               </Button>
             </motion.div>
           </div>
