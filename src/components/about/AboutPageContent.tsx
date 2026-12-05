@@ -100,21 +100,21 @@ export async function AboutPageContent() {
       {/* 02 Who We Are */}
       <Section>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div className="space-y-10 lg:space-y-12">
             <AnimateIn>
               <SectionHeader
                 eyebrow="About"
                 title={WHO_WE_ARE.title}
                 description={WHO_WE_ARE.intro}
               />
-              <p className="text-secondary mt-6 max-w-xl text-base leading-relaxed">
+              <p className="text-secondary mt-6 max-w-3xl text-base leading-relaxed">
                 {WHO_WE_ARE.span}
               </p>
               <div className="mt-8">
                 <TextLink href={WHO_WE_ARE.cta.href}>{WHO_WE_ARE.cta.label}</TextLink>
               </div>
             </AnimateIn>
-            <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {WHO_WE_ARE.pillars.map((pillar, index) => (
                 <li key={pillar.title} className="list-none">
                   <AnimateIn delay={index * 0.05} className="h-full">

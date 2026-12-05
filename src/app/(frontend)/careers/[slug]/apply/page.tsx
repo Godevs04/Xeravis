@@ -111,45 +111,44 @@ export default async function CareerApplyPage({ params }: Props) {
           ) : null}
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+        <div className="mt-10 space-y-8 lg:space-y-10">
+          <div className="rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 backdrop-blur-xl sm:p-7">
+            <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
+              What happens next
+            </p>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {NEXT_STEPS.map((step, index) => (
+                <li key={step.title} className="flex gap-3 sm:flex-col sm:gap-3">
+                  <span className="font-display grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[color:var(--color-accent)]/30 bg-[color:var(--color-accent-soft)] text-[10px] font-bold text-[color:var(--color-accent)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[color:var(--color-primary)]">
+                      {step.title}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[color:var(--color-secondary)]">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
           <div className="rounded-[28px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] p-6 shadow-[var(--shadow-floating)] backdrop-blur-2xl sm:p-8">
             <CareerApplicationForm careerId={String(job.id)} jobTitle={job.title} />
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 backdrop-blur-xl">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
-                What happens next
-              </p>
-              <ol className="mt-5 space-y-5">
-                {NEXT_STEPS.map((step, index) => (
-                  <li key={step.title} className="flex gap-3">
-                    <span className="font-display grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[color:var(--color-accent)]/30 bg-[color:var(--color-accent-soft)] text-[10px] font-bold text-[color:var(--color-accent)]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold text-[color:var(--color-primary)]">
-                        {step.title}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[color:var(--color-secondary)]">
-                        {step.body}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <p className="px-2 text-xs leading-relaxed text-[color:var(--color-muted)]">
-              You will receive an email confirmation with a link to track your application status.
-              Questions?{' '}
-              <a
-                href="mailto:hr@xelarvis.in"
-                className="font-semibold text-[color:var(--color-accent)] hover:underline"
-              >
-                hr@xelarvis.in
-              </a>
-            </p>
-          </aside>
+          <p className="text-xs leading-relaxed text-[color:var(--color-muted)]">
+            You will receive an email confirmation with a link to track your application status.
+            Questions?{' '}
+            <a
+              href="mailto:hr@xelarvis.in"
+              className="font-semibold text-[color:var(--color-accent)] hover:underline"
+            >
+              hr@xelarvis.in
+            </a>
+          </p>
         </div>
       </Container>
     </section>

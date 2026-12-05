@@ -1,6 +1,6 @@
-import { Manrope, Plus_Jakarta_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
-import type { ReactNode } from 'react'
+import localFont from 'next/font/local'
+import { Suspense, type ReactNode } from 'react'
 
 import { PageviewBeacon } from '@/components/analytics/PageviewBeacon'
 import { TrackingScripts } from '@/components/analytics/TrackingScripts'
@@ -27,21 +27,21 @@ import { AppProviders } from '@/providers'
 
 import './globals.css'
 
-/** Display — Manrope (enterprise tech) */
-const display = Manrope({
-  subsets: ['latin'],
+/** Display — Manrope (enterprise tech). Self-hosted so builds never depend on Google Fonts. */
+const display = localFont({
+  src: '../../fonts/manrope-latin.woff2',
   variable: '--font-display',
   display: 'swap',
-  weight: ['600', '700'],
+  weight: '600 700',
   preload: true,
 })
 
 /** Body — Plus Jakarta Sans */
-const body = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+const body = localFont({
+  src: '../../fonts/plus-jakarta-sans-latin.woff2',
   variable: '--font-body',
   display: 'swap',
-  weight: ['400', '500', '600'],
+  weight: '400 600',
   preload: true,
 })
 
@@ -77,8 +77,8 @@ export const viewport: Viewport = {
 
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const jsonLd = graphJsonLd(organizationJsonLd(), websiteJsonLd())
-  const cookieBanner = await getGlobal<CookieBannerGlobal>('cookie-banner')
-  const cookieMessage = cookieBanner?.enabled ? cookieBanner.message?.trim() : undefined
+  // Do not await cookie CMS before painting the shell — Suspense keeps first paint fast.
+  const cookieBannerPromise = getGlobal<CookieBannerGlobal>('cookie-banner')
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
@@ -97,24 +97,40 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <AppProviders>
           <AmbientBackground />
           <SkipLink />
-          <SiteHeader />
+          <Suspense fallback={<div className="h-[4.5rem]" aria-hidden />}>
+            <SiteHeader />
+          </Suspense>
           <main id="main" className="relative">
             {children}
           </main>
-          <SiteFooter />
+          <Suspense fallback={null}>
+            <SiteFooter />
+          </Suspense>
           <PageviewBeacon />
-          <TrackingScripts consentRequired={Boolean(cookieMessage)} />
-          {cookieMessage ? (
-            <CookieBanner
-              message={cookieMessage}
-              policyHref={cookieBanner?.policyHref}
-              acceptLabel={cookieBanner?.acceptLabel}
-            />
-          ) : null}
+          <Suspense fallback={null}>
+            <CookieBannerSlot promise={cookieBannerPromise} />
+          </Suspense>
           <JsonLd id="site-graph-jsonld" data={jsonLd} />
           <PreviewBanner />
         </AppProviders>
       </body>
     </html>
+  )
+}
+
+async function CookieBannerSlot({ promise }: { promise: Promise<CookieBannerGlobal | null> }) {
+  const cookieBanner = await promise
+  const cookieMessage = cookieBanner?.enabled ? cookieBanner.message?.trim() : undefined
+  return (
+    <>
+      <TrackingScripts consentRequired={Boolean(cookieMessage)} />
+      {cookieMessage ? (
+        <CookieBanner
+          message={cookieMessage}
+          policyHref={cookieBanner?.policyHref}
+          acceptLabel={cookieBanner?.acceptLabel}
+        />
+      ) : null}
+    </>
   )
 }

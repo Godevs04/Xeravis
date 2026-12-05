@@ -70,6 +70,7 @@
   position: absolute;
   top: 0.7rem;
   right: 0.7rem;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 2rem;
@@ -78,6 +79,7 @@
   border-radius: 999px;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   transition:
     background 0.2s ease,
     color 0.2s ease;

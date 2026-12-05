@@ -21,7 +21,9 @@ export function TechnologyCard({
   const content = (
     <>
       {category ? <Badge variant="outline">{category}</Badge> : null}
-      <h3 className="text-primary group-hover:text-accent mt-3 text-base font-semibold">{name}</h3>
+      <h3 className="text-primary group-hover:text-accent mt-3 text-base font-semibold tracking-wide uppercase">
+        {name}
+      </h3>
       {description ? (
         <p className="text-secondary mt-2 text-sm leading-relaxed">{description}</p>
       ) : null}

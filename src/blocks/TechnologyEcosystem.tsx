@@ -85,7 +85,7 @@ export function TechnologyEcosystem({
                     {item.category}
                   </p>
                 </div>
-                <h3 className="font-display mt-3 text-base font-semibold tracking-tight">
+                <h3 className="font-display mt-3 text-base font-semibold tracking-wide uppercase">
                   {item.title}
                 </h3>
                 {item.description ? (

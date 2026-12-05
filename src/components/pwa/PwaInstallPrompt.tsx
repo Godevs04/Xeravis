@@ -3,7 +3,8 @@
 import { clsx } from 'clsx'
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { Download, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { useCallback, useEffect, useState, type MouseEvent, type PointerEvent } from 'react'
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>
@@ -19,7 +20,28 @@ type PwaInstallPromptProps = {
 
 const REPROMPT_MS = 14 * 24 * 60 * 60 * 1000
 
+function sessionFlagKey(storageKey: string) {
+  return `${storageKey}:session`
+}
+
+function wasShownThisSession(storageKey: string) {
+  try {
+    return sessionStorage.getItem(sessionFlagKey(storageKey)) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markShownThisSession(storageKey: string) {
+  try {
+    sessionStorage.setItem(sessionFlagKey(storageKey), '1')
+  } catch {
+    // Private mode / blocked storage — still fine to show at most once in memory.
+  }
+}
+
 function canShowPrompt(storageKey: string) {
+  if (wasShownThisSession(storageKey)) return false
   const raw = localStorage.getItem(storageKey)
   if (!raw) return true
   if (raw === 'installed') return false
@@ -61,7 +83,12 @@ function afterEngagement(callback: () => void, delayMs = 1500) {
 }
 
 function persist(storageKey: string, status: 'dismissed' | 'installed') {
-  localStorage.setItem(storageKey, JSON.stringify({ status, at: Date.now() }))
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ status, at: Date.now() }))
+  } catch {
+    // Storage blocked — session flag below still keeps the prompt closed for this visit.
+  }
+  markShownThisSession(storageKey)
 }
 
 export function PwaInstallPrompt({
@@ -70,6 +97,7 @@ export function PwaInstallPrompt({
   storageKey,
   tone = 'site',
 }: PwaInstallPromptProps) {
+  const pathname = usePathname()
   const reduce = useReducedMotion()
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
   const [open, setOpen] = useState(false)
@@ -80,10 +108,20 @@ export function PwaInstallPrompt({
     if (window.matchMedia('(display-mode: standalone)').matches) return
     if (!canShowPrompt(storageKey)) return
 
+    const reveal = () => {
+      if (!canShowPrompt(storageKey)) return
+      markShownThisSession(storageKey)
+      setOpen(true)
+    }
+
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
     const isSafari = Boolean(navigator.userAgent.match(/Version\/[\d.]+.*Safari/))
     if (isIos && isSafari) {
-      return afterEngagement(() => setIosHint(true))
+      return afterEngagement(() => {
+        if (!canShowPrompt(storageKey)) return
+        markShownThisSession(storageKey)
+        setIosHint(true)
+      })
     }
 
     let cancelEngagement: (() => void) | undefined
@@ -91,7 +129,7 @@ export function PwaInstallPrompt({
       e.preventDefault()
       setDeferred(e as BeforeInstallPromptEvent)
       cancelEngagement?.()
-      cancelEngagement = afterEngagement(() => setOpen(true))
+      cancelEngagement = afterEngagement(reveal)
     }
 
     window.addEventListener('beforeinstallprompt', onBip)
@@ -101,11 +139,25 @@ export function PwaInstallPrompt({
     }
   }, [storageKey])
 
-  const dismiss = () => {
+  // Don't carry the banner across client-side navigations.
+  useEffect(() => {
+    setOpen(false)
+    setIosHint(false)
+  }, [pathname])
+
+  const dismiss = useCallback(() => {
     persist(storageKey, 'dismissed')
     setOpen(false)
     setIosHint(false)
     setDeferred(null)
+  }, [storageKey])
+
+  const onDismissPointer = (
+    event: PointerEvent<HTMLButtonElement> | MouseEvent<HTMLButtonElement>,
+  ) => {
+    event.preventDefault()
+    event.stopPropagation()
+    dismiss()
   }
 
   const install = async () => {
@@ -140,7 +192,8 @@ export function PwaInstallPrompt({
             <div className="xe-pwa-glow" aria-hidden />
             <button
               type="button"
-              onClick={dismiss}
+              onPointerDown={onDismissPointer}
+              onClick={onDismissPointer}
               className="xe-pwa-dismiss"
               aria-label="Dismiss install prompt"
             >

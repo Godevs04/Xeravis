@@ -331,7 +331,7 @@ function ProjectPanel({ item, index }: { item: ReturnType<typeof enrichCase>; in
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="relative mb-10 overflow-hidden rounded-[28px] border border-[color:var(--hero-panel-border)] bg-[color:var(--hero-panel)] p-5 shadow-[var(--shadow-floating)] backdrop-blur-xl last:mb-0 sm:p-7 lg:min-h-[85vh] lg:p-8 dark:border-white/12 dark:bg-white/[0.04] dark:shadow-[0_30px_100px_rgba(0,0,0,0.35)]"
+      className="relative overflow-hidden rounded-[28px] border border-[color:var(--hero-panel-border)] bg-[color:var(--hero-panel)] p-5 shadow-[var(--shadow-floating)] backdrop-blur-xl sm:p-7 lg:p-8 dark:border-white/12 dark:bg-white/[0.04] dark:shadow-[0_30px_100px_rgba(0,0,0,0.35)]"
     >
       <div
         aria-hidden
@@ -476,15 +476,14 @@ export function StoryCases({
         }}
       />
 
-      <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] lg:gap-14 xl:gap-16">
-          {/* LEFT sticky */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+      <Container className="relative z-10 space-y-12 lg:space-y-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
               {eyebrow}
             </p>
             <motion.h2
-              className="font-display mt-5 max-w-md text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
+              className="font-display mt-5 text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
               initial={reduce ? false : { opacity: 0, y: 20 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}
@@ -493,42 +492,24 @@ export function StoryCases({
             >
               {heading || 'Anonymized examples of the work we take on.'}
             </motion.h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[color:var(--hero-muted)]">
+            <p className="mt-5 text-base leading-relaxed text-[color:var(--hero-muted)]">
               Examples drawn from our delivery work, with client names removed. They show the
               approach we take rather than the results of a specific engagement.
             </p>
-
-            <Link
-              href="/case-studies"
-              className="mt-10 inline-flex items-center gap-2 rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent-soft)] px-5 py-2.5 text-sm font-semibold text-[color:var(--color-accent)] transition-colors hover:bg-[color:var(--color-hover)] dark:border-cyan-400/40 dark:bg-cyan-400/10 dark:text-cyan-200 dark:hover:bg-cyan-400/20 dark:hover:text-white"
-            >
-              View all case studies
-              <span aria-hidden>→</span>
-            </Link>
-
-            <ol className="mt-12 hidden space-y-3 lg:block">
-              {stories.map((s, i) => (
-                <li
-                  key={s.id}
-                  className="border-l-2 border-[color:var(--hero-panel-border)] pl-3 text-sm text-[color:var(--hero-muted)]"
-                >
-                  <span className="font-display text-xs tracking-wide text-[color:var(--color-accent)]/80">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="mt-0.5 block truncate text-[color:var(--hero-muted)]">
-                    {s.title}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </aside>
-
-          {/* RIGHT scroll stack */}
-          <div>
-            {stories.map((story, index) => (
-              <ProjectPanel key={story.id} item={story} index={index} />
-            ))}
           </div>
+          <Link
+            href="/case-studies"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent-soft)] px-5 py-2.5 text-sm font-semibold text-[color:var(--color-accent)] transition-colors hover:bg-[color:var(--color-hover)] dark:border-cyan-400/40 dark:bg-cyan-400/10 dark:text-cyan-200 dark:hover:bg-cyan-400/20 dark:hover:text-white"
+          >
+            View all case studies
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+
+        <div className="space-y-6 lg:space-y-8">
+          {stories.map((story, index) => (
+            <ProjectPanel key={story.id} item={story} index={index} />
+          ))}
         </div>
       </Container>
     </section>

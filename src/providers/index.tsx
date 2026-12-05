@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 
+import { NavigationProgress } from '@/components/layout/NavigationProgress'
 import { SitePwa } from '@/components/pwa/SitePwa'
 import { MotionProvider } from '@/providers/MotionProvider'
 import { SmoothScroll } from '@/providers/SmoothScroll'
@@ -13,6 +14,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <ThemeProvider>
       <MotionProvider>
         <SmoothScroll>
+          <NavigationProgress />
           {children}
           <ToastProvider />
           <SitePwa />

@@ -2,7 +2,7 @@
 
 import Link from '@/components/ui/link'
 import dynamic from 'next/dynamic'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { ChevronDown, Menu } from 'lucide-react'
@@ -14,6 +14,7 @@ import { SiteSearchTrigger } from '@/components/layout/SiteSearchTrigger'
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { useScrollHeader } from '@/hooks/useScrollHeader'
+import { lockPageScroll, unlockPageScroll } from '@/lib/page-scroll'
 import { cn } from '@/lib/utils'
 
 // Menus only render after a hover or tap, so their code (icons, Radix dialog, motion
@@ -51,6 +52,7 @@ export function SiteHeaderClient({
 }: SiteHeaderClientProps) {
   const { solid, hidden } = useScrollHeader(48)
   const pathname = usePathname()
+  const router = useRouter()
   const [openMega, setOpenMega] = useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerMounted, setDrawerMounted] = useState(false)
@@ -81,8 +83,13 @@ export function SiteHeaderClient({
     (key: string | null) => {
       cancelMegaClose()
       setOpenMega(key)
+      // Prefetch destinations while the menu is open so clicks feel instant.
+      const items = key ? megaMenus[key] : null
+      items?.forEach((item) => {
+        if (item.href?.startsWith('/')) router.prefetch(item.href)
+      })
     },
-    [cancelMegaClose],
+    [cancelMegaClose, megaMenus, router],
   )
 
   const closeMegaMenu = useCallback(() => {
@@ -111,6 +118,27 @@ export function SiteHeaderClient({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [openMega, cancelMegaClose])
+
+  // Lenis owns wheel scrolling on desktop — overflow:hidden alone does not stop it.
+  useEffect(() => {
+    if (!openMega) return
+    const html = document.documentElement
+    const { body } = document
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    const prevPaddingRight = body.style.paddingRight
+    const scrollbarGap = window.innerWidth - html.clientWidth
+    lockPageScroll()
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    if (scrollbarGap > 0) body.style.paddingRight = `${scrollbarGap}px`
+    return () => {
+      unlockPageScroll()
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+      body.style.paddingRight = prevPaddingRight
+    }
+  }, [openMega])
 
   return (
     <header
@@ -260,7 +288,9 @@ export function SiteHeaderClient({
         <AnimatePresence>
           {openItems?.length && openMega ? (
             <div
-              className="pointer-events-auto absolute top-full right-0 left-0 z-50 hidden pt-3 lg:block"
+              data-mega-scroll
+              data-lenis-prevent
+              className="pointer-events-auto absolute top-full right-0 left-0 z-50 hidden max-h-[min(calc(100svh-5.5rem),44rem)] overflow-y-auto overscroll-contain pt-3 lg:block"
               onClick={(event) => {
                 if ((event.target as HTMLElement).closest('a')) closeMegaMenu()
               }}

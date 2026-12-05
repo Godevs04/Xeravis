@@ -514,8 +514,11 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
   const mounted = useMounted()
   const reduce = useReducedMotion()
   const isDesktop = useMediaQuery(PINNED_SCROLL_QUERY)
-  // Wait for mount so SSR + first client paint stay in sync (no media/reduced-motion mismatch)
-  const sticky = mounted && !reduce && isDesktop
+  // Pinned sticky scroll left empty viewport space beside tall content — use stacked grid instead.
+  const sticky = false
+  void mounted
+  void reduce
+  void isDesktop
   const list = items?.length ? items : FALLBACK
   const chapters = useMemo(
     () =>
@@ -570,9 +573,12 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
           <h2 className="font-display mt-5 max-w-3xl text-[clamp(1.85rem,6vw,3.5rem)] font-bold tracking-[-0.04em] text-white">
             {heading}
           </h2>
-          <ul className="mt-12 space-y-10 sm:mt-16 sm:space-y-12">
+          <ul className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {chapters.map((ch, i) => (
-              <li key={ch.title} className="border-l-2 border-teal-500/50 pl-5 sm:pl-6">
+              <li
+                key={ch.title}
+                className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6"
+              >
                 <p className="font-display text-sm tracking-[0.16em] text-teal-300">
                   {String(i + 1).padStart(2, '0')}
                 </p>
@@ -580,7 +586,7 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
                   {ch.title}
                 </h3>
                 {ch.body ? (
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                     {ch.body}
                   </p>
                 ) : null}

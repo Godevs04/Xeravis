@@ -642,7 +642,11 @@ export function StoryProcess({
   const mounted = useMounted()
   const reduce = useReducedMotion()
   const isDesktop = useMediaQuery(PINNED_SCROLL_QUERY)
-  const sticky = mounted && !reduce && isDesktop
+  // Pinned sticky scroll left empty viewport space beside tall content — use stacked grid instead.
+  const sticky = false
+  void mounted
+  void reduce
+  void isDesktop
   const stages = useMemo(() => mergeWithCms(steps), [steps])
   const count = stages.length
   const containerRef = useRef<HTMLElement>(null)
@@ -671,11 +675,11 @@ export function StoryProcess({
           <h2 className="font-display mt-4 max-w-2xl text-[clamp(1.85rem,6vw,3.4rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
             {heading}
           </h2>
-          <ol className="mt-10 space-y-8 sm:mt-14">
+          <ol className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
             {stages.map((stage, i) => (
               <li
                 key={stage.title}
-                className="border-l-2 border-[color:var(--color-accent)] pl-5 sm:pl-6"
+                className="rounded-[22px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-light)] sm:p-6"
               >
                 <p className="font-display text-xs tracking-[0.14em] text-[color:var(--color-accent)]">
                   {String(i + 1).padStart(2, '0')}

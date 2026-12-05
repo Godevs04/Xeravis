@@ -81,156 +81,147 @@ export function ServiceDetailNarrative({
         }}
       />
 
-      <Container className="relative z-10">
-        <div
-          className={cn(
-            'grid gap-14 lg:gap-16',
-            hasBenefits && (hasChallenges || hasBody)
-              ? 'lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:items-start'
-              : '',
-          )}
-        >
-          {/* Left — challenges + body */}
-          {(hasChallenges || hasBody) && (
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              {hasChallenges ? (
-                <motion.div
-                  initial={reduce ? false : 'hidden'}
-                  data-reveal
-                  whileInView="show"
-                  viewport={{ once: true, margin: '-8% 0px' }}
-                  custom={0}
-                  variants={fadeUp}
-                >
-                  <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
-                    Overview
-                  </p>
-                  <h2 className="font-display mt-4 max-w-xl text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
-                    Challenges we solve
-                  </h2>
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[color:var(--color-secondary)] sm:text-lg">
-                    {challenges}
-                  </p>
-                </motion.div>
-              ) : null}
-
-              {hasBody ? (
-                <motion.div
-                  className={cn(
-                    'max-w-xl text-base leading-relaxed text-[color:var(--color-secondary)]',
-                    hasChallenges ? 'mt-8 border-t border-[color:var(--glass-border)] pt-8' : '',
-                  )}
-                  initial={reduce ? false : 'hidden'}
-                  data-reveal
-                  whileInView="show"
-                  viewport={{ once: true, margin: '-8% 0px' }}
-                  custom={1}
-                  variants={fadeUp}
-                >
-                  <div className="prose-measure [&_p]:leading-relaxed [&_p]:text-[color:var(--color-secondary)]">
-                    {children}
-                  </div>
-                </motion.div>
-              ) : null}
-            </div>
-          )}
-
-          {/* Right — benefits */}
-          {hasBenefits ? (
-            <div>
+      <Container className="relative z-10 space-y-14 lg:space-y-16">
+        {/* Overview — full width */}
+        {(hasChallenges || hasBody) && (
+          <div className="max-w-4xl">
+            {hasChallenges ? (
               <motion.div
-                className="mb-8"
                 initial={reduce ? false : 'hidden'}
                 data-reveal
                 whileInView="show"
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: '-8% 0px' }}
                 custom={0}
                 variants={fadeUp}
               >
                 <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
-                  Outcomes
+                  Overview
                 </p>
-                <h3 className="font-display mt-3 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold tracking-[-0.035em] text-[color:var(--color-primary)]">
-                  Key benefits
-                </h3>
+                <h2 className="font-display mt-4 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+                  Challenges we solve
+                </h2>
+                <p className="mt-5 text-base leading-relaxed text-[color:var(--color-secondary)] sm:text-lg">
+                  {challenges}
+                </p>
               </motion.div>
+            ) : null}
 
-              <ul className="space-y-3">
-                {items.map((benefit, index) => {
-                  const Icon = iconForBenefit(benefit.title)
+            {hasBody ? (
+              <motion.div
+                className={cn(
+                  'text-base leading-relaxed text-[color:var(--color-secondary)]',
+                  hasChallenges ? 'mt-8 border-t border-[color:var(--glass-border)] pt-8' : '',
+                )}
+                initial={reduce ? false : 'hidden'}
+                data-reveal
+                whileInView="show"
+                viewport={{ once: true, margin: '-8% 0px' }}
+                custom={1}
+                variants={fadeUp}
+              >
+                <div className="prose-measure max-w-none [&_p]:leading-relaxed [&_p]:text-[color:var(--color-secondary)]">
+                  {children}
+                </div>
+              </motion.div>
+            ) : null}
+          </div>
+        )}
 
-                  return (
-                    <motion.li
-                      key={benefit.title}
-                      initial={reduce ? false : 'hidden'}
-                      data-reveal
-                      whileInView="show"
-                      viewport={{ once: true, margin: '-4% 0px' }}
-                      custom={index + 1}
-                      variants={fadeUp}
+        {/* Outcomes — two-column card grid */}
+        {hasBenefits ? (
+          <div>
+            <motion.div
+              className="mb-8"
+              initial={reduce ? false : 'hidden'}
+              data-reveal
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={0}
+              variants={fadeUp}
+            >
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
+                Outcomes
+              </p>
+              <h3 className="font-display mt-3 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold tracking-[-0.035em] text-[color:var(--color-primary)]">
+                Key benefits
+              </h3>
+            </motion.div>
+
+            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {items.map((benefit, index) => {
+                const Icon = iconForBenefit(benefit.title)
+
+                return (
+                  <motion.li
+                    key={benefit.title}
+                    initial={reduce ? false : 'hidden'}
+                    data-reveal
+                    whileInView="show"
+                    viewport={{ once: true, margin: '-4% 0px' }}
+                    custom={index + 1}
+                    variants={fadeUp}
+                  >
+                    <motion.article
+                      className={cn(
+                        'group relative h-full overflow-hidden rounded-[22px] border border-[color:var(--glass-border)]',
+                        'bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-light)] backdrop-blur-xl sm:p-6',
+                        'transition-[border-color,box-shadow,background] duration-300',
+                        'hover:border-[color:var(--color-accent)] hover:bg-[color:var(--glass-bg-strong)] hover:shadow-[var(--shadow-hover)]',
+                      )}
+                      whileHover={
+                        reduce ? undefined : { y: -3, transition: { duration: 0.22, ease: EASE } }
+                      }
                     >
-                      <motion.article
-                        className={cn(
-                          'group relative overflow-hidden rounded-[22px] border border-[color:var(--glass-border)]',
-                          'bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-light)] backdrop-blur-xl sm:p-6',
-                          'transition-[border-color,box-shadow,background] duration-300',
-                          'hover:border-[color:var(--color-accent)] hover:bg-[color:var(--glass-bg-strong)] hover:shadow-[var(--shadow-hover)]',
-                        )}
-                        whileHover={
-                          reduce ? undefined : { y: -3, transition: { duration: 0.22, ease: EASE } }
-                        }
-                      >
-                        <div
-                          aria-hidden
-                          className="pointer-events-none absolute -top-14 -right-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                          style={{
-                            background:
-                              'radial-gradient(circle, rgba(13,148,136,0.32), transparent 70%)',
-                          }}
-                        />
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute -top-14 -right-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                        style={{
+                          background:
+                            'radial-gradient(circle, rgba(13,148,136,0.32), transparent 70%)',
+                        }}
+                      />
 
-                        <div className="relative flex items-start gap-4">
-                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] text-[color:var(--color-accent)] transition-colors group-hover:border-[color:var(--color-accent)]/40 group-hover:bg-teal-500/15">
-                            <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-display text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              <ArrowUpRight className="ml-auto h-4 w-4 text-[color:var(--color-accent)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                            </div>
-                            <h4 className="font-display mt-1.5 text-lg font-semibold tracking-tight text-[color:var(--color-primary)] transition-colors group-hover:text-[color:var(--color-accent)] sm:text-xl">
-                              {benefit.title}
-                            </h4>
-                            <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-secondary)]">
-                              {benefit.description}
-                            </p>
+                      <div className="relative flex items-start gap-4">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] text-[color:var(--color-accent)] transition-colors group-hover:border-[color:var(--color-accent)]/40 group-hover:bg-teal-500/15">
+                          <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <ArrowUpRight className="ml-auto h-4 w-4 text-[color:var(--color-accent)] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
                           </div>
+                          <h4 className="font-display mt-1.5 text-lg font-semibold tracking-tight text-[color:var(--color-primary)] transition-colors group-hover:text-[color:var(--color-accent)] sm:text-xl">
+                            {benefit.title}
+                          </h4>
+                          <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-secondary)]">
+                            {benefit.description}
+                          </p>
                         </div>
+                      </div>
 
-                        <motion.div
-                          aria-hidden
-                          className="absolute bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-teal-500 to-cyan-400"
-                          initial={{ scaleX: 0 }}
-                          data-reveal
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.7,
-                            delay: 0.15 + index * 0.08,
-                            ease: EASE,
-                          }}
-                          style={{ width: '100%' }}
-                        />
-                      </motion.article>
-                    </motion.li>
-                  )
-                })}
-              </ul>
-            </div>
-          ) : null}
-        </div>
+                      <motion.div
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-teal-500 to-cyan-400"
+                        initial={{ scaleX: 0 }}
+                        data-reveal
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.7,
+                          delay: 0.15 + index * 0.08,
+                          ease: EASE,
+                        }}
+                        style={{ width: '100%' }}
+                      />
+                    </motion.article>
+                  </motion.li>
+                )
+              })}
+            </ul>
+          </div>
+        ) : null}
       </Container>
     </section>
   )

@@ -60,143 +60,141 @@ export function AboutPreview({ heading, body, cta }: AboutPreviewProps) {
         }}
       />
 
-      <Container className="relative z-10">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <motion.p
-              className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase"
+      <Container className="relative z-10 space-y-12 lg:space-y-14">
+        <div className="max-w-3xl">
+          <motion.p
+            className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, ease: EASE }}
+          >
+            Who we are
+          </motion.p>
+          <motion.h2
+            className="font-display mt-4 text-[clamp(1.85rem,3.5vw,2.85rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--color-primary)]"
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
+          >
+            {heading}
+          </motion.h2>
+          <motion.p
+            className="mt-5 text-base leading-relaxed text-[color:var(--color-secondary)] sm:text-lg"
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+          >
+            {body}
+          </motion.p>
+          {cta?.label && cta?.href ? (
+            <motion.div
               initial={reduce ? false : { opacity: 0, y: 10 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, ease: EASE }}
+              transition={{ duration: 0.45, delay: 0.16, ease: EASE }}
             >
-              Who we are
-            </motion.p>
-            <motion.h2
-              className="font-display mt-4 text-[clamp(1.85rem,3.5vw,2.85rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--color-primary)]"
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              data-reveal
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
-            >
-              {heading}
-            </motion.h2>
-            <motion.p
-              className="mt-5 max-w-xl text-base leading-relaxed text-[color:var(--color-secondary)] sm:text-lg"
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              data-reveal
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-            >
-              {body}
-            </motion.p>
-            {cta?.label && cta?.href ? (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 10 }}
-                data-reveal
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.16, ease: EASE }}
+              <Button
+                asChild
+                variant="outline"
+                className="mt-8 rounded-full border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-6 font-semibold text-[color:var(--color-primary)] backdrop-blur hover:border-[color:var(--color-accent)]"
               >
-                <Button
-                  asChild
-                  variant="outline"
-                  className="mt-8 rounded-full border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-6 font-semibold text-[color:var(--color-primary)] backdrop-blur hover:border-[color:var(--color-accent)]"
-                >
-                  <Link href={cta.href}>
-                    {cta.label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-              </motion.div>
-            ) : null}
-          </div>
+                <Link href={cta.href}>
+                  {cta.label}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </motion.div>
+          ) : null}
+        </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            <motion.div
-              className="relative overflow-hidden rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-medium)] backdrop-blur-xl sm:col-span-2 sm:p-6"
-              initial={reduce ? false : { opacity: 0, y: 22 }}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            className="relative overflow-hidden rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-medium)] backdrop-blur-xl sm:col-span-2 sm:p-6 lg:col-span-3"
+            initial={reduce ? false : { opacity: 0, y: 22 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease: EASE }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-16 -right-12 h-36 w-36 rounded-full blur-2xl"
+              style={{
+                background: 'radial-gradient(circle, rgba(13,148,136,0.28), transparent 70%)',
+              }}
+            />
+            <p className="relative text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
+              How we work
+            </p>
+            <div className="relative mt-5">
+              <div
+                aria-hidden
+                className="absolute top-5 right-4 left-4 hidden h-px bg-[color:var(--glass-border)] sm:block"
+              />
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {HOW_WE_WORK.map((m, i) => (
+                  <motion.div
+                    key={m.step}
+                    className="relative rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] px-3 py-3 text-center shadow-[var(--shadow-light)]"
+                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    data-reveal
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.08 + i * 0.05, duration: 0.4, ease: EASE }}
+                  >
+                    <span className="mx-auto mb-2 hidden h-2.5 w-2.5 rounded-full bg-[color:var(--color-accent)] shadow-[0_0_12px_var(--color-accent-glow)] sm:block" />
+                    <p className="font-display text-sm font-bold text-[color:var(--color-accent)]">
+                      {m.step}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[color:var(--color-secondary)]">
+                      {m.label}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {PRINCIPLES.map((p, i) => (
+            <motion.article
+              key={p.title}
+              className={cn(
+                'group relative h-full overflow-hidden rounded-[22px] border border-[color:var(--glass-border)]',
+                'bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-light)] backdrop-blur-xl',
+                'transition-[border-color,box-shadow,transform] duration-300',
+                'hover:-translate-y-1 hover:border-[color:var(--color-accent)] hover:shadow-[var(--shadow-hover)]',
+              )}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.55, ease: EASE }}
+              transition={{ delay: 0.12 + i * 0.06, duration: 0.45, ease: EASE }}
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute -top-16 -right-12 h-36 w-36 rounded-full blur-2xl"
+                className="pointer-events-none absolute -top-10 -right-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
                 style={{
-                  background: 'radial-gradient(circle, rgba(13,148,136,0.28), transparent 70%)',
+                  background: 'radial-gradient(circle, rgba(13,148,136,0.3), transparent 70%)',
                 }}
               />
-              <p className="relative text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
-                How we work
+              <p className="font-display relative text-[10px] font-bold tracking-[0.14em] text-[color:var(--color-muted)] uppercase">
+                {String(i + 1).padStart(2, '0')}
               </p>
-              <div className="relative mt-5">
-                <div
-                  aria-hidden
-                  className="absolute top-5 right-4 left-4 hidden h-px bg-[color:var(--glass-border)] sm:block"
-                />
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                  {HOW_WE_WORK.map((m, i) => (
-                    <motion.div
-                      key={m.step}
-                      className="relative rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg-strong)] px-3 py-3 text-center shadow-[var(--shadow-light)]"
-                      initial={reduce ? false : { opacity: 0, y: 12 }}
-                      data-reveal
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.08 + i * 0.05, duration: 0.4, ease: EASE }}
-                    >
-                      <span className="mx-auto mb-2 hidden h-2.5 w-2.5 rounded-full bg-[color:var(--color-accent)] shadow-[0_0_12px_var(--color-accent-glow)] sm:block" />
-                      <p className="font-display text-sm font-bold text-[color:var(--color-accent)]">
-                        {m.step}
-                      </p>
-                      <p className="mt-1 text-xs font-medium text-[color:var(--color-secondary)]">
-                        {m.label}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {PRINCIPLES.map((p, i) => (
-              <motion.article
-                key={p.title}
-                className={cn(
-                  'group relative h-full overflow-hidden rounded-[22px] border border-[color:var(--glass-border)]',
-                  'bg-[color:var(--glass-bg)] p-5 shadow-[var(--shadow-light)] backdrop-blur-xl',
-                  'transition-[border-color,box-shadow,transform] duration-300',
-                  'hover:-translate-y-1 hover:border-[color:var(--color-accent)] hover:shadow-[var(--shadow-hover)]',
-                )}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                data-reveal
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.12 + i * 0.06, duration: 0.45, ease: EASE }}
-              >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-10 -right-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                  style={{
-                    background: 'radial-gradient(circle, rgba(13,148,136,0.3), transparent 70%)',
-                  }}
-                />
-                <p className="font-display relative text-[10px] font-bold tracking-[0.14em] text-[color:var(--color-muted)] uppercase">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <h3 className="font-display relative mt-2 text-base font-semibold text-[color:var(--color-primary)] transition-colors group-hover:text-[color:var(--color-accent)]">
-                  {p.title}
-                </h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-[color:var(--color-secondary)]">
-                  {p.detail}
-                </p>
-              </motion.article>
-            ))}
-          </div>
+              <h3 className="font-display relative mt-2 text-base font-semibold text-[color:var(--color-primary)] transition-colors group-hover:text-[color:var(--color-accent)]">
+                {p.title}
+              </h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-[color:var(--color-secondary)]">
+                {p.detail}
+              </p>
+            </motion.article>
+          ))}
         </div>
       </Container>
     </section>

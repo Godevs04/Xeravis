@@ -204,7 +204,7 @@ function VoiceCard({ voice, index }: { voice: EnrichedVoice; index: number }) {
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.65, ease: EASE }}
       className={cn(
-        'relative mb-8 overflow-hidden rounded-[28px] border p-6 shadow-[var(--shadow-medium)] backdrop-blur-xl last:mb-0 sm:p-8',
+        'relative h-full overflow-hidden rounded-[28px] border p-6 shadow-[var(--shadow-medium)] backdrop-blur-xl sm:p-8',
         open
           ? 'border-[color:var(--color-accent)]/50 bg-[color:var(--glass-bg-strong)] shadow-[var(--shadow-hover)]'
           : 'border-[color:var(--glass-border)] bg-[color:var(--glass-bg)]',
@@ -384,81 +384,77 @@ export function StoryPresence({ eyebrow = 'Client stories', heading, quotes }: S
           ))
         : null}
 
-      <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] lg:gap-14 xl:gap-16">
-          {/* LEFT sticky */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
-              {eyebrow || 'Client stories'}
-            </p>
-            <motion.h2
-              className="font-display mt-5 max-w-md text-[clamp(2rem,4vw,3.3rem)] leading-[1.05] font-bold tracking-[-0.045em] text-[color:var(--color-primary)]"
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              data-reveal
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              {heading || 'Trusted by leaders building the future.'}
-            </motion.h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[color:var(--color-secondary)]">
-              Enterprise teams choose Xelarvis when Artificial Intelligence, Data Science, and IT
-              Consulting have to ship as governed, production systems—with Healthcare as a specialty
-              practice.
-            </p>
+      <Container className="relative z-10 space-y-12 lg:space-y-14">
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
+            {eyebrow || 'Client stories'}
+          </p>
+          <motion.h2
+            className="font-display mt-5 text-[clamp(2rem,4vw,3.3rem)] leading-[1.05] font-bold tracking-[-0.045em] text-[color:var(--color-primary)]"
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            data-reveal
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            {heading || 'Trusted by leaders building the future.'}
+          </motion.h2>
+          <p className="mt-5 text-base leading-relaxed text-[color:var(--color-secondary)]">
+            Enterprise teams choose Xelarvis when Artificial Intelligence, Data Science, and IT
+            Consulting have to ship as governed, production systems—with Healthcare as a specialty
+            practice.
+          </p>
 
-            <div className="mt-8 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
-              {TRUST_METRICS.map((m) => (
-                <div
-                  key={m.label}
-                  className="rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-4 py-4 shadow-[var(--shadow-light)] backdrop-blur-xl"
-                >
-                  <p className="font-display text-2xl font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
-                    {m.value}
-                  </p>
-                  <p className="mt-1 text-[11px] tracking-wide text-[color:var(--color-muted)] uppercase">
-                    {m.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
-                Industries served
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {TRUST_INDUSTRIES.map((ind, i) => (
-                  <motion.span
-                    key={ind}
-                    className="rounded-full border border-[color:var(--glass-border)] bg-[color:var(--color-hover)] px-3 py-1.5 text-xs font-medium text-[color:var(--color-secondary)] transition-colors hover:border-[color:var(--color-accent)]/40 hover:bg-[color:var(--color-accent)]/10 hover:text-[color:var(--color-accent)]"
-                    initial={reduce ? false : { opacity: 0, y: 6 }}
-                    data-reveal
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.05 }}
-                  >
-                    {ind}
-                  </motion.span>
-                ))}
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-4">
+            {TRUST_METRICS.map((m) => (
+              <div
+                key={m.label}
+                className="rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-4 py-4 shadow-[var(--shadow-light)] backdrop-blur-xl"
+              >
+                <p className="font-display text-2xl font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+                  {m.value}
+                </p>
+                <p className="mt-1 text-[11px] tracking-wide text-[color:var(--color-muted)] uppercase">
+                  {m.label}
+                </p>
               </div>
-            </div>
-
-            <Link
-              href="/case-studies"
-              className="mt-10 inline-flex items-center gap-2 rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent)]/10 px-5 py-2.5 text-sm font-semibold text-[color:var(--color-accent)] transition-colors hover:bg-[color:var(--color-accent)]/20"
-            >
-              Explore case studies
-              <span aria-hidden>→</span>
-            </Link>
-          </aside>
-
-          {/* RIGHT voice cards */}
-          <div>
-            {voices.map((voice, index) => (
-              <VoiceCard key={voice.id} voice={voice} index={index} />
             ))}
           </div>
+
+          <div className="mt-8">
+            <p className="text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-muted)] uppercase">
+              Industries served
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {TRUST_INDUSTRIES.map((ind, i) => (
+                <motion.span
+                  key={ind}
+                  className="rounded-full border border-[color:var(--glass-border)] bg-[color:var(--color-hover)] px-3 py-1.5 text-xs font-medium text-[color:var(--color-secondary)] transition-colors hover:border-[color:var(--color-accent)]/40 hover:bg-[color:var(--color-accent)]/10 hover:text-[color:var(--color-accent)]"
+                  initial={reduce ? false : { opacity: 0, y: 6 }}
+                  data-reveal
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                >
+                  {ind}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            href="/case-studies"
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent)]/10 px-5 py-2.5 text-sm font-semibold text-[color:var(--color-accent)] transition-colors hover:bg-[color:var(--color-accent)]/20"
+          >
+            Explore case studies
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {voices.map((voice, index) => (
+            <VoiceCard key={voice.id} voice={voice} index={index} />
+          ))}
         </div>
       </Container>
     </section>
