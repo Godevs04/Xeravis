@@ -1,15 +1,8 @@
 'use client'
 
 import Link from '@/components/ui/link'
-import {
-  m as motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'framer-motion'
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { m as motion, useInView, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 
 import { Container } from '@/components/layout/Container'
 
@@ -117,7 +110,7 @@ function CaseVisual({ variant, accent }: { variant: number; accent: string }) {
   const mode = variant % 4
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-[color:var(--hero-panel-border)] bg-[color:var(--color-neutral)] dark:border-white/12 dark:bg-[rgba(15,23,42,0.65)]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[color:var(--hero-panel-border)] bg-[color:var(--color-neutral)] dark:border-white/12 dark:bg-[rgba(15,23,42,0.65)]">
       <div
         aria-hidden
         className="absolute inset-0"
@@ -302,36 +295,17 @@ function ProjectPanel({ item, index }: { item: ReturnType<typeof enrichCase>; in
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { amount: 0.45, once: false })
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 18 })
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 120, damping: 18 })
   const accent = index % 2 === 0 ? '#0D9488' : '#06B6D4'
-
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    if (reduce) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    mx.set((e.clientX - rect.left) / rect.width - 0.5)
-    my.set((e.clientY - rect.top) / rect.height - 0.5)
-  }
-
-  const onLeave = () => {
-    mx.set(0)
-    my.set(0)
-  }
 
   return (
     <motion.article
       ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
       initial={reduce ? false : { opacity: 0, y: 48 }}
       data-reveal
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="relative overflow-hidden rounded-[28px] border border-[color:var(--hero-panel-border)] bg-[color:var(--hero-panel)] p-5 shadow-[var(--shadow-floating)] backdrop-blur-xl sm:p-7 lg:p-8 dark:border-white/12 dark:bg-white/[0.04] dark:shadow-[0_30px_100px_rgba(0,0,0,0.35)]"
+      className="relative overflow-hidden rounded-3xl border border-[color:var(--hero-panel-border)] bg-[color:var(--hero-panel)] p-5 shadow-[var(--shadow-floating)] backdrop-blur-xl sm:p-6 lg:p-7 dark:border-white/12 dark:bg-white/[0.04] dark:shadow-[0_30px_100px_rgba(0,0,0,0.35)]"
     >
       <div
         aria-hidden
@@ -341,60 +315,63 @@ function ProjectPanel({ item, index }: { item: ReturnType<typeof enrichCase>; in
         }}
       />
 
-      <div className="relative flex flex-wrap items-center gap-3">
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-amber-200 uppercase">
-          Representative
-        </span>
-        <span className="rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent-soft)] px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
-          {item.industry}
-        </span>
-        <span className="text-sm text-[color:var(--hero-muted)]">{item.client}</span>
-        {item.timeline ? (
-          <span className="ml-auto text-[11px] tracking-wide text-[color:var(--color-accent)]/80 uppercase">
-            {item.timeline}
-          </span>
-        ) : null}
-      </div>
+      <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-10">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-amber-200 uppercase">
+              Representative
+            </span>
+            <span className="rounded-full border border-[color:var(--color-accent)]/40 bg-[color:var(--color-accent-soft)] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-[color:var(--color-accent)] uppercase">
+              {item.industry}
+            </span>
+            {item.timeline ? (
+              <span className="text-[11px] tracking-wide text-[color:var(--color-accent)]/80 uppercase">
+                {item.timeline}
+              </span>
+            ) : null}
+          </div>
 
-      <h3 className="font-display relative mt-5 text-[clamp(1.6rem,3vw,2.5rem)] font-semibold tracking-[-0.035em] text-balance text-[color:var(--hero-text)]">
-        {item.title}
-      </h3>
+          <h3 className="font-display mt-4 text-xl font-semibold tracking-[-0.025em] text-balance text-[color:var(--hero-text)] sm:text-2xl">
+            {item.title}
+          </h3>
 
-      <div className="relative mt-6">
-        <CaseVisual variant={index} accent={accent} />
-      </div>
-
-      <div className="relative mt-8 grid gap-6 lg:grid-cols-2">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.18em] text-[color:var(--color-accent)] uppercase">
-            Challenge
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[color:var(--hero-muted)]">
-            {item.challenge}
-          </p>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <p className="text-[10px] font-bold tracking-[0.18em] text-[color:var(--color-accent)] uppercase">
+                Challenge
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--hero-muted)]">
+                {item.challenge}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold tracking-[0.18em] text-[color:var(--color-accent)] uppercase">
+                Our solution
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--hero-muted)]">
+                {item.solution}
+              </p>
+            </div>
+          </div>
         </div>
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.18em] text-[color:var(--color-accent)] uppercase">
-            Our solution
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[color:var(--hero-muted)]">
-            {item.solution}
-          </p>
+
+        <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <CaseVisual variant={index} accent={accent} />
         </div>
       </div>
 
       {item.metrics.length ? (
-        <div className="relative mt-8">
+        <div className="relative mt-6">
           <p className="text-[10px] font-bold tracking-[0.18em] text-[color:var(--hero-muted)] uppercase">
             Business impact
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {item.metrics.slice(0, 3).map((m) => (
               <div
                 key={`${m.label}-${m.value}`}
-                className="rounded-2xl border border-[color:var(--hero-panel-border)] bg-[color:var(--color-hover)] px-4 py-4 dark:border-white/10 dark:bg-white/[0.05]"
+                className="rounded-2xl border border-[color:var(--hero-panel-border)] bg-[color:var(--color-hover)] px-4 py-3 dark:border-white/10 dark:bg-white/[0.05]"
               >
-                <p className="font-display text-2xl font-bold tracking-[-0.04em] text-[color:var(--hero-text)] sm:text-3xl">
+                <p className="font-display text-xl font-bold tracking-[-0.03em] text-[color:var(--hero-text)] sm:text-2xl">
                   <CountMetric value={m.value} active={inView} />
                 </p>
                 <p className="mt-1 text-xs text-[color:var(--hero-muted)]">{m.label}</p>
@@ -404,7 +381,7 @@ function ProjectPanel({ item, index }: { item: ReturnType<typeof enrichCase>; in
         </div>
       ) : null}
 
-      <div className="relative mt-8 flex flex-wrap items-center gap-2">
+      <div className="relative mt-6 flex flex-wrap items-center gap-2">
         <p className="mr-2 text-[10px] font-bold tracking-[0.16em] text-[color:var(--hero-muted)] uppercase">
           Technology
         </p>
@@ -435,7 +412,7 @@ function ProjectPanel({ item, index }: { item: ReturnType<typeof enrichCase>; in
 
       <Link
         href={item.href}
-        className="relative mt-8 inline-flex text-sm font-semibold text-[color:var(--color-accent)] underline-offset-4 hover:underline"
+        className="relative mt-6 inline-flex text-sm font-semibold text-[color:var(--color-accent)] underline-offset-4 hover:underline"
       >
         Read the full story →
       </Link>
@@ -454,7 +431,7 @@ export function StoryCases({
   if (!stories.length) return null
 
   return (
-    <section className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-24 text-[color:var(--hero-text)] lg:py-32">
+    <section className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-16 text-[color:var(--hero-text)] lg:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_20%,rgba(13,148,136,0.22),transparent_55%),radial-gradient(ellipse_60%_45%_at_90%_70%,rgba(6,182,212,0.18),transparent_50%)]"
@@ -476,14 +453,14 @@ export function StoryCases({
         }}
       />
 
-      <Container className="relative z-10 space-y-12 lg:space-y-14">
+      <Container className="relative z-10 space-y-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
               {eyebrow}
             </p>
             <motion.h2
-              className="font-display mt-5 text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
+              className="font-display mt-5 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-[color:var(--hero-text)]"
               initial={reduce ? false : { opacity: 0, y: 20 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}
@@ -506,7 +483,7 @@ export function StoryCases({
           </Link>
         </div>
 
-        <div className="space-y-6 lg:space-y-8">
+        <div className="space-y-5 lg:space-y-6">
           {stories.map((story, index) => (
             <ProjectPanel key={story.id} item={story} index={index} />
           ))}

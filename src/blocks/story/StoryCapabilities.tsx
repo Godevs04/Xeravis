@@ -34,7 +34,7 @@ export function StoryCapabilities({
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden bg-[color:var(--color-background)] py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-[color:var(--color-background)] py-16 lg:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_0%_0%,rgba(13,148,136,0.1),transparent_55%),radial-gradient(ellipse_50%_40%_at_100%_100%,rgba(6,182,212,0.08),transparent_50%)]"
@@ -46,7 +46,7 @@ export function StoryCapabilities({
             <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
               {eyebrow}
             </p>
-            <h2 className="font-display mt-4 text-[clamp(2rem,4vw,3.5rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+            <h2 className="font-display mt-4 text-[clamp(2rem,4vw,2.5rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
               {heading}
             </h2>
             {subheading ? (

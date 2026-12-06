@@ -38,7 +38,7 @@ export function WhyJoinSection({ benefits }: WhyJoinSectionProps) {
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden bg-[color:var(--color-neutral)] py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-[color:var(--color-neutral)] py-20 sm:py-16 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_8%_20%,rgba(13,148,136,0.12),transparent_55%),radial-gradient(ellipse_55%_45%_at_92%_75%,rgba(6,182,212,0.1),transparent_50%)]"
@@ -49,7 +49,7 @@ export function WhyJoinSection({ benefits }: WhyJoinSectionProps) {
           <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
             Why join
           </p>
-          <h2 className="font-display mt-4 text-[clamp(2rem,3.6vw,3rem)] leading-[1.05] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+          <h2 className="font-display mt-4 text-[clamp(2rem,3.6vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
             What working at XELARVIS looks like
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[color:var(--color-secondary)]">

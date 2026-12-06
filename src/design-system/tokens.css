@@ -124,9 +124,9 @@
   --grid-section: 1120px;
   --grid-prose: 40rem;
   --grid-gutter: 24px;
-  --section-pad-y: 96px;
-  --section-pad-y-md: 72px;
-  --section-pad-y-sm: 56px;
+  --section-pad-y: 80px;
+  --section-pad-y-md: 64px;
+  --section-pad-y-sm: 48px;
   --touch-min: 44px;
 
   --text-display-xl: clamp(3.25rem, 7.5vw, 5.75rem);

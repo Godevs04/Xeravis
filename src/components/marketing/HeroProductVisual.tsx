@@ -44,7 +44,7 @@ const WIDGETS = [
     sub: 'Precision & drift',
     icon: Stethoscope,
     position: 'top-left',
-    delay: 0.85,
+    delay: 0.3,
     float: 7,
   },
   {
@@ -54,7 +54,7 @@ const WIDGETS = [
     sub: 'Multi-region',
     icon: Radio,
     position: 'top-right',
-    delay: 1,
+    delay: 0.4,
     float: 8.5,
   },
   {
@@ -64,7 +64,7 @@ const WIDGETS = [
     sub: 'Access & audit',
     icon: Lock,
     position: 'bottom-left',
-    delay: 1.1,
+    delay: 0.5,
     float: 9,
   },
   {
@@ -74,7 +74,7 @@ const WIDGETS = [
     sub: 'Latency & cost',
     icon: Cpu,
     position: 'bottom-right',
-    delay: 1.2,
+    delay: 0.55,
     float: 6.5,
   },
 ] as const
@@ -219,7 +219,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
             data-reveal
             initial={reduce ? false : { opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, ease: EASE }}
+            transition={{ duration: 0.5, ease: EASE }}
             className="absolute inset-5 overflow-hidden rounded-[28px] p-px [box-shadow:var(--hc-shadow)] sm:inset-6 md:inset-7"
           >
             <motion.div
@@ -297,7 +297,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                       data-reveal
                       initial={reduce ? false : { opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 + i * 0.05, duration: 0.4, ease: EASE }}
+                      transition={{ delay: 0.1 + i * 0.04, duration: 0.35, ease: EASE }}
                       className="relative flex min-h-[2.25rem] items-center justify-center rounded-xl px-1.5 py-2 text-[9px] font-bold tracking-wide sm:min-h-[2.5rem] sm:text-[10px]"
                     >
                       <span className="absolute inset-0 rounded-xl bg-[color:var(--hc-nav-idle)]" />
@@ -326,7 +326,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                         data-reveal
                         initial={reduce ? false : { opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.38 + i * 0.08, duration: 0.5, ease: EASE }}
+                        transition={{ delay: 0.15 + i * 0.06, duration: 0.4, ease: EASE }}
                         whileHover={reduce ? undefined : { y: -2 }}
                         className={`${CARD} p-2.5 [box-shadow:var(--hc-card-inset)] transition-colors duration-300 hover:border-[rgba(45,212,191,0.3)] sm:p-3`}
                       >
@@ -342,8 +342,8 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                             initial={{ width: 0 }}
                             animate={{ width: `${metric.progress}%` }}
                             transition={{
-                              delay: reduce ? 0 : 0.7 + i * 0.1,
-                              duration: 0.9,
+                              delay: reduce ? 0 : 0.3 + i * 0.08,
+                              duration: 0.7,
                               ease: EASE,
                             }}
                           >
@@ -371,7 +371,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                       data-reveal
                       initial={reduce ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.55, duration: 0.5, ease: EASE }}
+                      transition={{ delay: 0.25, duration: 0.4, ease: EASE }}
                       className={`${CARD} flex min-h-0 flex-col p-2.5 sm:p-3`}
                     >
                       <div className="mb-2 flex items-center justify-between">
@@ -389,7 +389,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                             className="relative flex-1 origin-bottom rounded-t-md bg-gradient-to-t from-[rgba(13,148,136,0.35)] via-[#14B8A6] to-[#5EEAD4] shadow-[0_0_12px_rgba(45,212,191,0.25)]"
                             initial={reduce ? false : { height: '6%' }}
                             animate={{ height: `${v}%` }}
-                            transition={{ duration: 0.9, ease: EASE, delay: reduce ? 0 : 0.02 * i }}
+                            transition={{ duration: 0.7, ease: EASE, delay: reduce ? 0 : 0.01 * i }}
                             style={{ minHeight: 4 }}
                           >
                             <span className="absolute inset-x-0 top-0 h-0.5 rounded-full bg-[#CCFBF1] opacity-80" />
@@ -402,7 +402,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                       data-reveal
                       initial={reduce ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.62, duration: 0.5, ease: EASE }}
+                      transition={{ delay: 0.3, duration: 0.4, ease: EASE }}
                       className={`relative flex min-h-0 flex-col overflow-hidden ${CARD} p-2.5 sm:p-3`}
                     >
                       <div className="mb-1.5 flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                     data-reveal
                     initial={reduce ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7, duration: 0.45, ease: EASE }}
+                    transition={{ delay: 0.35, duration: 0.4, ease: EASE }}
                     className={`${CARD} shrink-0 px-3 py-2`}
                   >
                     <div className="mb-1.5 flex items-center justify-between">
@@ -459,7 +459,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                         data-reveal
                         initial={reduce ? false : { opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ delay: 1.6, duration: 0.8 }}
+                        transition={{ delay: 0.7, duration: 0.6 }}
                       />
                       <motion.path
                         d={SPARK_LINE}
@@ -469,7 +469,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                         strokeLinecap="round"
                         initial={reduce ? false : { pathLength: 0 }}
                         animate={{ pathLength: 1 }}
-                        transition={{ delay: 0.9, duration: 1.6, ease: EASE }}
+                        transition={{ delay: 0.4, duration: 1.1, ease: EASE }}
                       />
                       {!still ? (
                         <circle
@@ -500,7 +500,7 @@ export function HeroProductVisual({ scrollProgress }: HeroProductVisualProps) {
                 data-reveal
                 initial={reduce ? false : { opacity: 0, scale: 0.9, filter: 'blur(6px)' }}
                 animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                transition={{ delay: w.delay, duration: 0.6, ease: EASE }}
+                transition={{ delay: w.delay, duration: 0.45, ease: EASE }}
               >
                 <motion.div
                   animate={still ? undefined : { y: [0, -w.float, 0] }}

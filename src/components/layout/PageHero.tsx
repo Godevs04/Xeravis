@@ -231,7 +231,7 @@ export function PageHero({
               </span>
             </motion.div>
 
-            <h1 className="font-display max-w-[22ch] text-[clamp(2.4rem,5.2vw,4.5rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]">
+            <h1 className="font-display max-w-[22ch] text-[clamp(2.4rem,5.2vw,3.5rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]">
               {titleLines.map((line, lineIndex) => (
                 <span key={line} className="block overflow-hidden pb-1">
                   <span
@@ -331,7 +331,7 @@ export function PageHero({
         ) : null}
         <h1
           className={cn(
-            'font-display max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold tracking-[-0.045em] text-balance',
+            'font-display max-w-[18ch] text-[clamp(2.25rem,4.5vw,3rem)] font-bold tracking-[-0.045em] text-balance',
             image ? 'text-white' : 'text-[color:var(--color-primary)]',
           )}
         >

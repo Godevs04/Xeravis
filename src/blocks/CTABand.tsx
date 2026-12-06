@@ -21,7 +21,7 @@ export function CTABand({ heading, subheading, ctaLabel, ctaHref }: CTABandProps
   return (
     <Section>
       <Container>
-        <div className="surface-navy relative overflow-hidden rounded-[36px] border border-[color:var(--hero-panel-border)] px-8 py-16 text-[color:var(--hero-text)] shadow-[var(--shadow-floating)] sm:px-12 lg:px-16 lg:py-24">
+        <div className="surface-navy relative overflow-hidden rounded-[36px] border border-[color:var(--hero-panel-border)] px-8 py-16 text-[color:var(--hero-text)] shadow-[var(--shadow-floating)] sm:px-12 lg:px-16 lg:py-16">
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(135deg,var(--hero-bg)_0%,var(--color-neutral)_45%,var(--hero-bg)_100%)] dark:bg-[linear-gradient(135deg,#0F172A_0%,#0B1224_45%,#0F172A_100%)]"
@@ -47,7 +47,7 @@ export function CTABand({ heading, subheading, ctaLabel, ctaHref }: CTABandProps
             <p className="mb-4 text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
               Next step
             </p>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,2.5rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
               {heading}
             </h2>
             {subheading ? (

@@ -122,7 +122,7 @@ export function StoryHero({
               </p>
             ) : null}
 
-            <h1 className="font-display mt-3 max-w-2xl text-[clamp(2.15rem,4.8vw,4.1rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]">
+            <h1 className="font-display mt-3 max-w-2xl text-[clamp(2.15rem,4.8vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]">
               {titleLines.map((line, lineIndex) => (
                 <span key={`line-${lineIndex}`} className="block pb-0.5">
                   {renderEmphasizedTitle(line)}

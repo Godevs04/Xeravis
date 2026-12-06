@@ -667,12 +667,12 @@ export function StoryProcess({
 
   if (!sticky) {
     return (
-      <section className="bg-[color:var(--color-background)] py-20 sm:py-24 lg:py-32">
+      <section className="bg-[color:var(--color-background)] py-20 sm:py-16 lg:py-20">
         <Container>
           <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
             {eyebrow}
           </p>
-          <h2 className="font-display mt-4 max-w-2xl text-[clamp(1.85rem,6vw,3.4rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+          <h2 className="font-display mt-4 max-w-2xl text-[clamp(1.85rem,6vw,2.5rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
             {heading}
           </h2>
           <ol className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
@@ -729,7 +729,7 @@ export function StoryProcess({
             <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
               {eyebrow}
             </p>
-            <h2 className="font-display mt-3 text-[clamp(1.75rem,3.4vw,2.85rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+            <h2 className="font-display mt-3 text-[clamp(1.75rem,3.4vw,2.375rem)] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
               {heading}
             </h2>
           </div>
@@ -819,7 +819,7 @@ export function StoryProcess({
                   transition={{ duration: 0.3, ease: EASE }}
                   className="overflow-hidden rounded-[28px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 shadow-[var(--shadow-medium)] backdrop-blur-xl sm:p-7"
                 >
-                  <p className="font-display text-[clamp(2.4rem,5vw,3.6rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--color-primary)]/10">
+                  <p className="font-display text-[clamp(2.4rem,5vw,3rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--color-primary)]/10">
                     {String(active + 1).padStart(2, '0')}
                   </p>
                   <h3 className="font-display -mt-3 text-[clamp(1.5rem,2.8vw,2.1rem)] font-semibold tracking-[-0.03em] text-[color:var(--color-primary)]">

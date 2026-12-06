@@ -74,7 +74,7 @@ export function HiringProcessSection({ steps }: HiringProcessSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-16 lg:py-20"
       aria-label="Hiring process"
     >
       <div
@@ -107,7 +107,7 @@ export function HiringProcessSection({ steps }: HiringProcessSectionProps) {
               How we hire
             </motion.p>
             <motion.h2
-              className="font-display mt-4 text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.045em] text-[color:var(--color-primary)]"
+              className="font-display mt-4 text-[clamp(2rem,4vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.045em] text-[color:var(--color-primary)]"
               initial={reduce ? false : { opacity: 0, y: 20 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}

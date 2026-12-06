@@ -33,7 +33,7 @@ export function ServicesPageHero({ title, subtitle }: BaseHero) {
               Xelarvis
             </p>
             <h1
-              className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
+              className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.2rem,5vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
               style={{ animationDelay: '0.06s' }}
             >
               {title}
@@ -102,7 +102,7 @@ export function SolutionsPageHero({ title, subtitle }: BaseHero) {
         <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
           Solutions
         </p>
-        <h1 className="hero-fade-up font-display mt-6 max-w-5xl text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.05em]">
+        <h1 className="hero-fade-up font-display mt-6 max-w-5xl text-[clamp(2.6rem,7vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.05em]">
           {title}
         </h1>
         {subtitle ? (
@@ -123,7 +123,7 @@ export function IndustriesPageHero({ title, subtitle }: BaseHero) {
             <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
               Industries
             </p>
-            <h1 className="font-display mt-4 text-[clamp(2.2rem,4.5vw,3.8rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
+            <h1 className="font-display mt-4 text-[clamp(2.2rem,4.5vw,3rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
               {title}
             </h1>
             {subtitle ? (
@@ -156,7 +156,7 @@ export function TechnologiesPageHero({ title, subtitle }: BaseHero) {
           <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
             Technologies
           </p>
-          <h1 className="font-display mx-auto mt-4 max-w-3xl text-[clamp(2.2rem,5vw,4rem)] font-bold tracking-[-0.045em] text-[color:var(--hero-text)]">
+          <h1 className="font-display mx-auto mt-4 max-w-3xl text-[clamp(2.2rem,5vw,3rem)] font-bold tracking-[-0.045em] text-[color:var(--hero-text)]">
             {title}
           </h1>
           {subtitle ? (
@@ -183,7 +183,7 @@ export function CareersPageHero({ title, subtitle }: BaseHero) {
         <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
           Careers
         </p>
-        <h1 className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] font-bold tracking-[-0.05em]">
+        <h1 className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.6rem,6vw,3.5rem)] leading-[0.98] font-bold tracking-[-0.05em]">
           {title}
         </h1>
         {subtitle ? (
@@ -237,7 +237,7 @@ export function AboutPageHero({
             About
           </p>
           <h1
-            className="hero-fade-up font-display mt-5 text-[clamp(2.2rem,5vw,3.75rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
+            className="hero-fade-up font-display mt-5 text-[clamp(2.2rem,5vw,3rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
             style={{ animationDelay: '0.08s' }}
           >
             {title}
@@ -290,7 +290,7 @@ export function InsightsPageHero({ title, subtitle }: BaseHero) {
               INSIGHTS · XELARVIS
             </p>
             <h1
-              className="hero-fade-up font-display mt-4 text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]"
+              className="hero-fade-up font-display mt-4 text-[clamp(2.4rem,5.5vw,3.5rem)] leading-[1] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]"
               style={{ animationDelay: '0.06s' }}
             >
               {title}

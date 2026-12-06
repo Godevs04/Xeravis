@@ -1,6 +1,7 @@
 /**
  * Shown during App Router soft navigations while the destination RSC payload loads.
- * Gives immediate visual feedback so clicks do not feel ignored.
+ * Gives immediate visual feedback so clicks do not feel ignored. It also renders when a
+ * streamed page is scanned before its content arrives, so it keeps a level-one heading.
  */
 export default function FrontendLoading() {
   return (
@@ -28,7 +29,7 @@ export default function FrontendLoading() {
           ))}
         </div>
       </div>
-      <span className="sr-only">Loading page</span>
+      <h1 className="sr-only">Loading page</h1>
     </div>
   )
 }

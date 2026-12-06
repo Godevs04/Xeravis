@@ -43,7 +43,7 @@ export function InsightsIndexSection({ items }: InsightsIndexSectionProps) {
 
   return (
     <section
-      className="relative overflow-hidden bg-[color:var(--color-background)] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[color:var(--color-background)] py-16 sm:py-20 lg:py-16"
       aria-label="Insight categories"
     >
       <div
