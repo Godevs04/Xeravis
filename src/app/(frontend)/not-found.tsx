@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
 
 export default function NotFound() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-16 lg:py-20">
       <Container className="max-w-xl text-center">
         <p className="text-muted text-sm font-semibold tracking-[0.2em] uppercase">404</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight">Page not found</h1>

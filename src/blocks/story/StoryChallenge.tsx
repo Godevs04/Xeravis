@@ -565,12 +565,12 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
   // Mobile / reduced motion / pre-hydration: stacked chapters — no sticky pin
   if (!sticky) {
     return (
-      <section className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-20 text-[color:var(--hero-text)] sm:py-24 lg:py-32">
+      <section className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-20 text-[color:var(--hero-text)] sm:py-16 lg:py-20">
         <Container>
           <p className="text-[11px] font-bold tracking-[0.22em] text-teal-300 uppercase">
             {eyebrow}
           </p>
-          <h2 className="font-display mt-5 max-w-3xl text-[clamp(1.85rem,6vw,3.5rem)] font-bold tracking-[-0.04em] text-white">
+          <h2 className="font-display mt-5 max-w-3xl text-[clamp(1.85rem,6vw,2.5rem)] font-bold tracking-[-0.04em] text-white">
             {heading}
           </h2>
           <ul className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
@@ -670,7 +670,7 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
               <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
                 {eyebrow}
               </p>
-              <h2 className="font-display mt-4 max-w-md text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]">
+              <h2 className="font-display mt-4 max-w-md text-[clamp(2.2rem,4.2vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]">
                 {heading}
               </h2>
 
@@ -764,7 +764,7 @@ export function StoryChallenge({ eyebrow = 'The challenge', heading, items }: St
                         background: `linear-gradient(135deg, ${current?.accent}33, transparent 40%)`,
                       }}
                     />
-                    <p className="font-display relative text-[clamp(2.4rem,5vw,3.5rem)] font-bold tracking-[-0.05em] text-[color:var(--hero-text)]">
+                    <p className="font-display relative text-[clamp(2.15rem,5vw,2.5rem)] font-bold tracking-[-0.05em] text-[color:var(--hero-text)]">
                       {current?.signal}
                     </p>
                     <p className="relative mt-2 text-sm tracking-wide text-[color:var(--hero-muted)]">

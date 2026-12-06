@@ -391,7 +391,7 @@ export function StoryProof({ eyebrow = 'Proof', heading, stats }: StoryProofProp
   return (
     <section
       ref={sectionRef}
-      className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-24 text-[color:var(--hero-text)] lg:py-32"
+      className="surface-navy relative overflow-hidden bg-[color:var(--hero-bg)] py-16 text-[color:var(--hero-text)] lg:py-20"
       aria-label={eyebrow || 'Proof'}
     >
       <div
@@ -452,7 +452,7 @@ export function StoryProof({ eyebrow = 'Proof', heading, stats }: StoryProofProp
             viewport={{ once: true, margin: '-10%' }}
             transition={{ duration: 0.75, ease: EASE }}
           >
-            <p className="font-display text-[clamp(3rem,8vw,5.5rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--color-accent)]">
+            <p className="font-display text-[clamp(3rem,8vw,3.5rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--color-accent)]">
               {eyebrow?.toUpperCase() || 'PROOF'}
             </p>
             <p className="mt-4 text-sm tracking-[0.14em] text-[color:var(--hero-muted)] uppercase">
@@ -463,7 +463,7 @@ export function StoryProof({ eyebrow = 'Proof', heading, stats }: StoryProofProp
             </h2>
 
             <div className="mt-10">
-              <p className="font-display text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--hero-text)]">
+              <p className="font-display text-[clamp(3.15rem,8vw,3.5rem)] leading-none font-bold tracking-[-0.06em] text-[color:var(--hero-text)]">
                 <CountNumber value={heroValue} active={inView} />
               </p>
               <p className="mt-3 text-sm font-medium tracking-wide text-[color:var(--hero-muted)] uppercase">

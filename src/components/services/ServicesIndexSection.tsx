@@ -59,7 +59,7 @@ export function ServicesIndexSection({ services }: ServicesIndexSectionProps) {
   return (
     <section
       id="services-catalog"
-      className="relative overflow-hidden bg-[color:var(--color-background)] py-16 sm:py-20 lg:py-28"
+      className="relative overflow-hidden bg-[color:var(--color-background)] py-16 sm:py-20 lg:py-16"
       aria-label="Core services"
     >
       <div
@@ -91,7 +91,7 @@ export function ServicesIndexSection({ services }: ServicesIndexSectionProps) {
               Capabilities
             </motion.p>
             <motion.h2
-              className="font-display mt-3 max-w-xl text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]"
+              className="font-display mt-3 max-w-xl text-[clamp(1.75rem,3.5vw,2.375rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]"
               initial={reduce ? false : { opacity: 0, y: 16 }}
               data-reveal
               whileInView={{ opacity: 1, y: 0 }}

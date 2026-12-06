@@ -20,14 +20,14 @@ export function StoryTechOrbit({
   nodes,
 }: StoryTechOrbitProps) {
   return (
-    <MeshBackdrop className="py-24 lg:py-32" interactive={false}>
+    <MeshBackdrop className="py-16 lg:py-20" interactive={false}>
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           <div>
             <p className="text-[11px] font-bold tracking-[0.2em] text-[color:var(--color-accent)] uppercase">
               {eyebrow}
             </p>
-            <h2 className="font-display mt-4 text-[clamp(2rem,4vw,3.4rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
+            <h2 className="font-display mt-4 text-[clamp(2rem,4vw,2.5rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--hero-text)]">
               {heading}
             </h2>
             {subheading ? (

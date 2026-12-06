@@ -44,7 +44,7 @@ export function AboutPreview({ heading, body, cta }: AboutPreviewProps) {
   const reduce = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-16 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_0%_0%,rgba(13,148,136,0.1),transparent_55%),radial-gradient(ellipse_50%_40%_at_100%_100%,rgba(6,182,212,0.08),transparent_50%)]"
@@ -73,7 +73,7 @@ export function AboutPreview({ heading, body, cta }: AboutPreviewProps) {
             Who we are
           </motion.p>
           <motion.h2
-            className="font-display mt-4 text-[clamp(1.85rem,3.5vw,2.85rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--color-primary)]"
+            className="font-display mt-4 text-[clamp(1.85rem,3.5vw,2.375rem)] font-bold tracking-[-0.04em] text-balance text-[color:var(--color-primary)]"
             initial={reduce ? false : { opacity: 0, y: 18 }}
             data-reveal
             whileInView={{ opacity: 1, y: 0 }}

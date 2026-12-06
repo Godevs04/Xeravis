@@ -226,7 +226,7 @@ export function JobDetailView({
                 {job.department || 'Careers'}
               </p>
               <h1
-                className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
+                className="hero-fade-up font-display mt-4 max-w-3xl text-[clamp(2.4rem,5.5vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-[color:var(--hero-text)]"
                 style={{ animationDelay: '0.06s' }}
               >
                 {job.title}

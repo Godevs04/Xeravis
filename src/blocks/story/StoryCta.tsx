@@ -23,7 +23,7 @@ export function StoryCta({
   const reduce = useReducedMotion()
 
   return (
-    <MeshBackdrop className="py-28 lg:py-40" interactive>
+    <MeshBackdrop className="py-16 lg:py-40" interactive>
       <Container className="relative text-center">
         <motion.p
           className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase"
@@ -35,7 +35,7 @@ export function StoryCta({
           Next chapter
         </motion.p>
         <motion.h2
-          className="font-display mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]"
+          className="font-display mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,7vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.05em] text-balance text-[color:var(--hero-text)]"
           initial={reduce ? false : { opacity: 0, y: 28 }}
           data-reveal
           whileInView={{ opacity: 1, y: 0 }}

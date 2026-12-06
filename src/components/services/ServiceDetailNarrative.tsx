@@ -63,7 +63,7 @@ export function ServiceDetailNarrative({
 
   return (
     <section
-      className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[color:var(--color-background)] py-20 sm:py-16 lg:py-16"
       aria-label="Service overview"
     >
       <div
@@ -97,7 +97,7 @@ export function ServiceDetailNarrative({
                 <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
                   Overview
                 </p>
-                <h2 className="font-display mt-4 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
+                <h2 className="font-display mt-4 text-[clamp(1.75rem,3.5vw,2.375rem)] leading-[1.08] font-bold tracking-[-0.04em] text-[color:var(--color-primary)]">
                   Challenges we solve
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-[color:var(--color-secondary)] sm:text-lg">

@@ -89,7 +89,7 @@ export default async function CareerApplyPage({ params }: Props) {
           <p className="text-[11px] font-bold tracking-[0.22em] text-[color:var(--color-accent)] uppercase">
             Application{job.department ? ` · ${job.department}` : ''}
           </p>
-          <h1 className="font-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-[color:var(--color-primary)]">
+          <h1 className="font-display mt-3 text-[clamp(2rem,4.5vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-[color:var(--color-primary)]">
             Apply for {job.title}
           </h1>
           {meta.length > 0 ? (
